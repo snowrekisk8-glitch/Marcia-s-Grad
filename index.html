@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Ate Marcia</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+background:linear-gradient(135deg,#6a11cb,#8e44ad,#c084fc);
+font-family:'Lora',serif;
+}
+
+.container{
+background:white;
+padding:45px;
+width:90%;
+max-width:720px;
+border-radius:16px;
+box-shadow:0 20px 45px rgba(0,0,0,0.18);
+}
+
+h1{
+font-family:'Montserrat',sans-serif;
+color:#6a11cb;
+font-size:38px;
+margin-bottom:22px;
+}
+
+#message{
+font-size:18px;
+line-height:1.7;
+white-space:pre-line;
+color:#333;
+}
+
+.quote{
+margin-top:30px;
+font-style:italic;
+font-size:19px;
+text-align:center;
+color:#555;
+}
+
+.cursor{
+display:inline-block;
+width:2px;
+background:#6a11cb;
+margin-left:4px;
+animation:blink 1s infinite;
+}
+
+@keyframes blink{
+0%{opacity:1}
+50%{opacity:0}
+100%{opacity:1}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Hello ate Marcia!</h1>
+
+<div id="message"></div>
+<div id="quote"></div>
+<span class="cursor"></span>
+
+</div>
+
+<script>
+
+const messageText = `First, I want to thank you for being part of the people who had shaped me to be a better version of myself. Thank you for being the VP nga masasandalan namon whenever we need someone.
+
+Never ko at ine-expect nga magiging close kirita since karamo talaga at an mga seniors nga nagl-look up ak HAHAHAHA. Astig ko kasi tiyo mga moves ha SPA lolz, basta mga lodi ko kam han iyo years ha spa.
+
+Pero yana, mga attached na kami haiyo, suga ngani ta dire magkikirigta kun mag farewell HAHAHAHA.
+
+Just know nga it imo college life will be full of obstacles, puno hin unbearable nga katawo tas damo nga deadlines tas stressors pero always enjoy itim life in college. Kasi, after that mas dako na nga responsibilities it imo makakaharap.
+
+Always remember nga yaadi kami pirme para haiyo. PUHON!
+`;
+
+const quoteText = `"Never lose the drive to enjoy your life to the fullest, after all you still are a human."`;
+
+let i = 0;
+
+function typeMessage(){
+if(i < messageText.length){
+document.getElementById("message").innerHTML += messageText.charAt(i);
+i++;
+setTimeout(typeMessage,25);
+}else{
+typeQuote();
+}
+}
+
+let q = 0;
+
+function typeQuote(){
+if(q < quoteText.length){
+document.getElementById("quote").innerHTML =
+'<div class="quote">' + quoteText.substring(0,q+1) + '</div>';
+q++;
+setTimeout(typeQuote,35);
+}
+}
+
+window.onload = typeMessage;
+
+</script>
+
+</body>
+</html>
